@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MyApp — Flask + Bootstrap{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+    {% block styles %}{% endblock %}
+    <style>
+      body { background:#f8f9fa; }
+      .footer-link { text-decoration:none; }
+      .footer-link:hover { text-decoration:underline; }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar (partial) -->
+    {% include 'partials/_nav.html' %}
+
+    <!-- Main content -->
+    <main class="container my-4">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer (partial) -->
+    {% include 'partials/_footer.html' %}
+
+    <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
